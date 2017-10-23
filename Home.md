@@ -11,5 +11,5 @@ The selected simulation input is loaded by the **Simulation Manager** which acce
 
 From the insights collected by the **Simulation Manager**, the **Output Logger** creates the artificial process logs and a simulation report including several calculated key performance indicators (KPIs), such as the average throughput time. Regarding the extensibility, well-defined entry points are desired for the architecture of the process simulator.
 
-We provide the concept of Plug-ins, allowing the development of new functionality for the process simulator. A plug-in refers to one single feature and can be switched on and off in the Simulation Controller before simulation, thus supporting modularity on simulation usage level. By switching a plug-in on, its code is additionally
+We provide the [concept of Plug-ins](https://github.com/bptlab/scylla/wiki/Plug-In-Concept), allowing the development of new functionality for the process simulator. A plug-in refers to one single feature and can be switched on and off in the Simulation Controller before simulation, thus supporting modularity on simulation usage level. By switching a plug-in on, its code is additionally
 executed at the defined entry point.
