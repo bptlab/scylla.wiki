@@ -2,7 +2,7 @@
 
 Business process simulation is an important means for quantitative analysis of a business process. With the Business Process Model and Notation (BPMN) being the state-of-the-art language for the graphical representation of business processes, a variety of process simulators exist which already support the simulation of BPMN process diagrams. However, they do not provide well-defined interfaces to integrate new concepts into the simulation environment. _Scylla_ is an open and extensible BPMN process simulator written in Java with defined entry points for extensions based on a plug-in structure.
 
-![](https://user-images.githubusercontent.com/15227311/34770830-9fd64558-f602-11e7-8f77-45982d0e6467.png)
+![image](https://user-images.githubusercontent.com/15227311/34771140-c46a292e-f603-11e7-832d-6b5d55b3b0d9.png)
 
 The Process Analyst accesses the BPMN Process Simulator via the **Simulation Controller** – the current user interface of the simulator. Here, a user of the simulator can select the simulation input and can configure a simulation run. As the simulator allows simulation of multiple process models at the same time, the simulation
 input can consist of an arbitrary number of _BPMN Process Diagrams_ and a _Simulation Configuration_ for each process diagram, in which the arrival rate distribution, the activity duration distribution, the branching probability etc. is given. As resources can be involved in multiple processes of their organization, the resources are defined in one _Global Configuration File_, where the type of resources, the number of resources, and their timetables are described; concrete resources can be defined, too. To ease extensibility, all configuration files are provided in XML.
