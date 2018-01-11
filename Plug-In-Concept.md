@@ -11,7 +11,7 @@ Existing Plugins:
 * BpmnError
 * Bpmn Escalation
 * Bpmn Timer
-* [DataObject](https://github.com/bptlab/scylla/wiki/DataObject---PlugIn)
+* [DataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in)
 * Event Order_basic
 * Gateway_exclusive
 * Gateway_inclusive
