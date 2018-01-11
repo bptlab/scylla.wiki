@@ -7,7 +7,7 @@ The _ParserPluggable_ offers an entry point to the input parsers, such that new 
 
 Existing Plugins:
 * BatchActivity
-* BoundaryEvent
+* [BoundaryEvent](https://github.com/bptlab/scylla/wiki/BoundaryEvent--Plug-in)
 * BpmnError
 * Bpmn Escalation
 * Bpmn Timer
