@@ -17,24 +17,24 @@ Furthermore, each task or event can simulate several dataObjects at one time. Da
 
 Example for dataObject in simulation file:
 
-        `<bsim:dataObject id="DO1" name="Discount">`
-            `<bsim:field name="Type" type="long">`
-                `<bsim:discreteProbabilityDistribution>`
-                    `<bsim:entry value="25" frequency="0.8"></bsim:entry>`
-                    `<bsim:entry value="50" frequency="0.2"></bsim:entry>`
-                `</bsim:discreteProbabilityDistribution> `
-            `</bsim:field>`
-            `<bsim:field name="Points" type="long">`
-                `<bsim:normalDistribution>`
-                    `<bsim:mean>950</bsim:mean>`
-                    `<bsim:standardDeviation>200</bsim:standardDeviation>`
-                `</bsim:normalDistribution>`
-            `</bsim:field>`
-        `</bsim:dataObject>`
+        <bsim:dataObject id="DO1" name="Discount">
+            <bsim:field name="Type" type="long">
+                <bsim:discreteProbabilityDistribution>
+                    <bsim:entry value="25" frequency="0.8"></bsim:entry>
+                    <bsim:entry value="50" frequency="0.2"></bsim:entry>
+                </bsim:discreteProbabilityDistribution> 
+            </bsim:field>
+            <bsim:field name="Points" type="long">
+                <bsim:normalDistribution>
+                    <bsim:mean>950</bsim:mean>
+                    <bsim:standardDeviation>200</bsim:standardDeviation>
+                </bsim:normalDistribution>
+            </bsim:field>
+        </bsim:dataObject>
 
 The belonging BPMN file has to contain:
 
-    `<dataObjectReference id="DO1" name="Discount" dataObjectRef=DORef1" />`
+    <dataObjectReference id="DO1" name="Discount" dataObjectRef=DORef1" />
 
     (it may also conatin a <dataObject/> entry, but it is not necessary)
 The given example shows a dataObject with the name "Discount" and the identifier "DO1" (has to match with the DataObjectRefernce NOT the dataObject identifier! in the bpmn file). This dataObject contains two fields ("Type" and "Points") which will be simulated. These fields can be addressed using <dataObjectName.fielName>, which will be e.g. "Discount.Type".
