@@ -9,7 +9,7 @@ None
 
 ## Collaborations 
 
-## Stable (each time same result):
+## Stable (each time same result)
 Yes
 
 ## Detailed description 
