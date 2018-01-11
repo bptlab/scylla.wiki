@@ -9,7 +9,9 @@ None
 
 ## Collaborations 
 If the ExcluisveGatewayPlugin is active, gateways can branch dependendent on the values of fields of dataObjects.
-Stable (each time same result): Yes
+
+## Stable (each time same result)
+Yes
 
 ## Detailed description 
 Each BPMN data object can be either read or written by BPMN tasks or events. 
