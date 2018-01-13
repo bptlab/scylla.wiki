@@ -8,9 +8,33 @@ This plugin supports BPMN boundary events. A boundary event always belongs to on
 None
 
 ## Collaborations 
-None
+If the XES-Logger is active, the boundary events will be logged in there.
 
 ## Stable (each time same result)
 Yes
 
 ## Detailed description 
+Each BPMN boundary event belongs to one task. The boundary event will be triggered by his given possibility after the arrival rate. 
+If a boundary event is triggered and it is an `interrupting event`, the belonging task will be canceled instantly and just the branch of the boundary event will be followed. The regular flow will never fire. Interrupting events will be scheduled once.
+If a boundary event is triggered and it is an `non interrupting event`, the belonging task will non be canceled. The boundary event will be scheduled to trigger after the arrival rate again. This will happen as long as the time to trigger is smaller or equal to the end time of the belonging task. The regular flow will be followed once after ending the task. The boundary event flow will trigger once every time the boundary event fires.
+
+Example for a boundary event in simulation file:
+
+ <bsim:Task id="Task_0a9svk3" name="Task 1">
+      <bsim:duration timeUnit="MINUTES">
+        <bsim:constantDistribution>
+          <bsim:constantValue>60</bsim:constantValue>
+        </bsim:constantDistribution>
+      </bsim:duration>
+      <bsim:boundaryEvents>
+          <bsim:boundaryEvent id="BoundaryEvent_1fpwyp1" name="Ablehnung">
+            <bsim:eventProbability>1</bsim:eventProbability>
+            <bsim:arrivalRate timeUnit="MINUTES">
+              <bsim:constantDistribution>
+                <bsim:constantValue>20</bsim:constantValue>
+              </bsim:constantDistribution>
+            </bsim:arrivalRate>
+          </bsim:boundaryEvent>
+        </bsim:boundaryEvents>
+    </bsim:Task>
+ 
