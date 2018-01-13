@@ -9,6 +9,7 @@ None
 
 ## Collaborations 
 If the ExcluisveGatewayPlugin is active, gateways can branch dependendent on the values of fields of dataObjects.
+If the XES-Logger is active, the dataObjects will be logged in there.
 
 ## Stable (each time same result)
 Yes
