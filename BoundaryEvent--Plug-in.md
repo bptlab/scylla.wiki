@@ -37,4 +37,14 @@ Example for a boundary event in simulation file:
           </bsim:boundaryEvent>
         </bsim:boundaryEvents>
     </bsim:Task>
- 
+
+The belonging BPMN file has to contain (this is in case it is a messageEvent, follow the same concept):
+
+   <bpmn:boundaryEvent id="BoundaryEvent_1fpwyp1" name="Ablehnung" attachedToRef="Task_0a9svk3" cancelActivity="true">
+      <bpmn:outgoing>SequenceFlow_1pmljcm</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="sid-684bb66e-44e0-44e9-930a-22442bb66ba3" messageRef="sid-49ff666e-c07f-428f-9f70-ecb0a29b882a"/>
+    </bpmn:boundaryEvent>
+
+and the corresponding event definition:
+
+     <bpmn:message id="sid-49ff666e-c07f-428f-9f70-ecb0a29b882a" name="ThesisOverMessage"/>
