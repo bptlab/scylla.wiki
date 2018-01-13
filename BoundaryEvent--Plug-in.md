@@ -20,7 +20,7 @@ If a boundary event is triggered and it is an `non interrupting event`, the belo
 
 Example for a boundary event in simulation file:
 
-      <bsim:Task id="Task_0a9svk3" name="Task 1">
+    <bsim:Task id="Task_0a9svk3" name="Task 1">
         <bsim:duration timeUnit="MINUTES">
         <bsim:constantDistribution>
           <bsim:constantValue>60</bsim:constantValue>
