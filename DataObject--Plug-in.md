@@ -8,7 +8,7 @@ This plugin supports BPMN data objects. A data object can consist of several dat
 None
 
 ## Collaborations 
-If the ExcluisveGatewayPlugin is active, gateways can branch dependendent on the values of fields of dataObjects.
+If the ExclusiveGatewayPlugin is active, gateways can branch dependendent on the values of fields of dataObjects.
 If the XES-Logger is active, the dataObjects will be logged in there.
 
 ## Stable (each time same result)
