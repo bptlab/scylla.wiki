@@ -1,7 +1,9 @@
 ## XML Tag Name
 `catchEvent` (might change in future)
 ## Short description
-This plugin allows to define arrival rates for intermediate BPMN Events inside the simulation configuration. Similar to the start arrival rate, an element the id of the BPMN Event containing an arrival rate element must be defined to achieve this.
+Some BPMN Intermediate Events (especially incoming) might keep their processes waiting for them.
+This plugin allows to define arrival times for intermediate BPMN Events inside the simulation configuration.
+Similar to the start arrival rate, an element containing an arrival rate element must be defined inside the simulation configuration to achieve this.
 ## Dependencies to other plugins
 None
 ## Collaborations 
