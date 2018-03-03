@@ -11,9 +11,6 @@ None
 If the ExclusiveGatewayPlugin is active, gateways can branch dependendent on the values of fields of dataObjects.
 If the XES-Logger is active, the dataObjects will be logged in there.
 
-## Stable (each time same result)
-Yes
-
 ## Detailed description 
 Each BPMN data object can be either read or written by BPMN tasks or events. 
 Furthermore, each task or event can simulate several dataObjects at one time. DataObjects will just be simulated when tasks or events terminate. If a dataObject is simulated all fields of it will be simulated. A field will be simulated for every process instance. When a field gets simulated the first time, an entry will be made in de.hpi.bpt.scylla.plugin.dataobject.DataObjectField.dataObjectValues; if the field gets simulated again this value will be overwritten. The dataObjectValues is a singelton HashMap, which contains all values of all dataObjectFields of all process instances. Furthermore, whenever a dataObjectField is simulated, an entry (a dataObjectField containg the name, value and type) is made at the terminating task or event in the processNodeInfos. This important for logging the dataObjectField values ate ach time in the XES log file.
