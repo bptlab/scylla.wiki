@@ -39,7 +39,7 @@ Example for a boundary event in simulation file:
         </bsim:boundaryEvents>
     </bsim:Task>
 
-Normally the `eventProbability` should always be 1, except you have very special claims and you can not regulate it choosing or modifying the distribution for this boundary event. 
+Normally the `eventProbability` should always be 1, except you have very special claims and you can not regulate it by choosing or modifying the distribution for this boundary event. 
 
 The belonging BPMN file has to contain (this is in case it is a messageEvent, follow the same concept):
 
