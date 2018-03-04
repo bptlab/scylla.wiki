@@ -4,7 +4,7 @@
 ## Short description
 This plugin supports BPMN boundary events. A boundary event always belongs to one dedicated task. Each task can have multiple boundary events. Therefore the different boundary events that belong to one task are enumerated with the tag `boundaryEvent` between the `boundaryEvents` tags. The syntax of a `boundaryEvent` is nearly equivalent to the syntax of every normal event but is extended by a `eventProbability` tag which defines which with probability this boundary event triggers.
 
-Currently supported boundary events are cancel events (`cancelEventDefinition`),  compensation events(`compensateEventDefinition`), conditional events(`conditionalEventDefinition`), error events(`errorEventDefinition`), escalation events(`escalationEventDefinition`), link events(                   `linkEventDefinition`), message events(`messageEventDefinition`), signal events(                       `signalEventDefinition`)and terminate events(`terminateEventDefinition`).
+Currently supported boundary events are cancel events (`cancelEventDefinition`),  compensation events(`compensateEventDefinition`), conditional events(`conditionalEventDefinition`), error events(`errorEventDefinition`), escalation events(`escalationEventDefinition`), link events(            `linkEventDefinition`), message events(`messageEventDefinition`), signal events(                       `signalEventDefinition`)and terminate events(`terminateEventDefinition`).
 
 (Furthermore there are timer events(`timerEventDefinition`) but they are handled differently right now.)
 
@@ -38,6 +38,8 @@ Example for a boundary event in simulation file:
           </bsim:boundaryEvent>
         </bsim:boundaryEvents>
     </bsim:Task>
+
+Normally the `eventProbability` should always be 1, except you have very special claims and you can not regulate it choosing or modifying the distribution for this boundary event. 
 
 The belonging BPMN file has to contain (this is in case it is a messageEvent, follow the same concept):
 
