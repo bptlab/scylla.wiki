@@ -15,8 +15,8 @@ None
 If the XES-Logger is active, the boundary events will be logged in there.
 
 ## Detailed description 
-Each BPMN boundary event belongs to one task. The boundary event will be triggered by his given possibility after the arrival rate. 
-If a boundary event is triggered and it is an `interrupting event`, the belonging task will be canceled instantly and just the branch of the boundary event will be followed. The regular flow will never fire. Interrupting events will be scheduled once.
+Each BPMN boundary event belongs to one task. The boundary event will be triggered by his given possibility after the arrival rate.@cr
+If a boundary event is triggered and it is an `interrupting event`, the belonging task will be canceled instantly and just the branch of the boundary event will be followed. The regular flow will never fire. Interrupting events will be scheduled once.@cr
 If a boundary event is triggered and it is an `non interrupting event`, the belonging task will not be canceled. The boundary event will be scheduled to trigger after the arrival rate again. This will happen as long as the time to trigger is smaller or equal to the end time of the belonging task. The regular flow will be followed once after ending the task. The boundary event flow will trigger once every time the boundary event fires.
 
 Example for a boundary event in simulation file:
