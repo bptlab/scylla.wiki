@@ -33,8 +33,10 @@ Example for dataObject in simulation file:
         </bsim:dataObject>
 ```
 The belonging BPMN file has to contain:
+
 ```xml
     <dataObjectReference id="DO1" name="Discount" dataObjectRef="DORef1" />
 ```
-    (it may also contain a <dataObject/> entry, but it is not necessary)
+
+(it may also contain a <dataObject/> entry, but it is not necessary)
 The given example shows a dataObject with the name "Discount" and the identifier "DO1" (has to match with the DataObjectRefernce NOT the dataObject identifier! in the bpmn file). This dataObject contains two fields ("Type" and "Points") which will be simulated. These fields can be addressed using <dataObjectName.fileName>, which will be e.g. "Discount.Type".
