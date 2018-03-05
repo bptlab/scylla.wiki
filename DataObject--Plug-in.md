@@ -38,5 +38,5 @@ The belonging BPMN file has to contain:
     <dataObjectReference id="DO1" name="Discount" dataObjectRef="DORef1" />
 ```
 
-(it may also contain a <dataObject/>-entry, but that is not necessary)  
+(it may also contain a <pre><dataObject/><pre>entry, but that is not necessary)  
 The given example shows a dataObject with the name "Discount" and the identifier "DO1" (has to match with the DataObjectRefernce NOT the dataObject identifier! in the bpmn file). This dataObject contains two fields ("Type" and "Points") which will be simulated. These fields can be addressed using <dataObjectName.fileName>, which will be e.g. "Discount.Type".
