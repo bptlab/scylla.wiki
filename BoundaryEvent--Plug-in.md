@@ -23,6 +23,7 @@ If a boundary event is triggered and it is an `non interrupting event`, the belo
 
 Example for a boundary event in simulation file:
 
+```xml
     <bsim:Task id="Task_0a9svk3" name="Task 1">
       <bsim:duration timeUnit="MINUTES">
         <bsim:constantDistribution>
@@ -40,7 +41,7 @@ Example for a boundary event in simulation file:
           </bsim:boundaryEvent>
         </bsim:boundaryEvents>
     </bsim:Task>
-
+```
 Normally the `eventProbability` should always be 1, except you have very special claims and you can not regulate it by choosing or modifying the distribution for this boundary event. 
 
 The belonging BPMN file has to contain (this is in case it is a messageEvent, follow the same concept):
