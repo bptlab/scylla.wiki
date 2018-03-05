@@ -8,6 +8,8 @@ This plug in adds support for BPMN event based gateways. Dependent on which task
 None
 
 ## Collaborations 
-
+This plugin can be used in combination with the [EventArrivalRate plug in](https://github.com/bptlab/scylla/wiki/EventArrivalRate-Plug-in).
 
 ## Detailed description 
+EventBased Gateways do not have to be described in the simulation file, it is enough to model them in the BPMN file as usual.  
+This plugin extends the `GatewayEventPluggable`. In the course of this all events or tasks of the outgoing flows will be scheduled first. If they are not the first, they will be canceled.
