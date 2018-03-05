@@ -53,3 +53,6 @@ The belonging BPMN file has to contain (this is in case it is a messageEvent, fo
 and the corresponding event definition:
 
      <bpmn:message id="sid-49ff666e-c07f-428f-9f70-ecb0a29b882a" name="ThesisOverMessage"/>
+
+In detail to the implementation and pluggable usage:  
+The parser of Scylla gets extended by the `BoundarySCParserPlugin` at the `SimulationConfigurationParserPluggable` regulating the parsing of boundary events. Furthermore the `TaskBeginEventPluggable` gets extended by the `BoundaryTBPlugin` to do the creating and scheduling of boundary events mentioned above.
