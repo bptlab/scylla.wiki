@@ -45,15 +45,15 @@ Example for a boundary event in simulation file:
 Normally the `eventProbability` should always be 1, except you have very special claims and you can not regulate it by choosing or modifying the distribution for this boundary event. 
 
 The belonging BPMN file has to contain (this is in case it is a messageEvent, follow the same concept):
-
+```xml
     <bpmn:boundaryEvent id="BoundaryEvent_1fpwyp1" name="Ablehnung" attachedToRef="Task_0a9svk3" cancelActivity="true">
       <bpmn:outgoing>SequenceFlow_1pmljcm</bpmn:outgoing>
       <bpmn:messageEventDefinition id="sid-684bb66e-44e0-44e9-930a-22442bb66ba3" messageRef="sid-49ff666e-c07f-428f-9f70-ecb0a29b882a"/>
     </bpmn:boundaryEvent>
-
+```
 and the corresponding event definition:
-
+```xml
      <bpmn:message id="sid-49ff666e-c07f-428f-9f70-ecb0a29b882a" name="ThesisOverMessage"/>
-
+```
 In detail to the implementation and pluggable usage:  
 The parser of Scylla gets extended by the `BoundarySCParserPlugin` at the `SimulationConfigurationParserPluggable` regulating the parsing of boundary events. Furthermore the `TaskBeginEventPluggable` gets extended by the `BoundaryTBPlugin` to do the creating and scheduling of boundary events mentioned above. Also the `BPMNIntermediateEventPluggable` gets extended (by the `BoundaryIntermediateEventPlugin`) to ensure the cancellation of the parent task if it is an interrupting event. 
