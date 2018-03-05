@@ -7,7 +7,7 @@ Similar to the start arrival rate, an element containing an arrival rate element
 ## Dependencies to other plugins
 None
 ## Collaborations 
-This plugin can be used in combinition with the [Event Based Gateway Plugin](https://github.com/bptlab/scylla/wiki/Event-Based-Gateway-Plugin).
+This plugin can be used in combination with the [Event Based Gateway Plugin](https://github.com/bptlab/scylla/wiki/Event-Based-Gateway-Plugin).
 ## Detailed description 
 There should only be one definition of this plugin per BPMN Event. 
 A definition is in Form:
