@@ -12,6 +12,7 @@ Existing Plugins:
 * Bpmn Escalation
 * Bpmn Timer
 * [DataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in)
+* [EventArrivalRate](https://github.com/bptlab/scylla/wiki/EventArrivalRate-Plug-in)
 * Event Order_basic
 * Gateway_exclusive
 * Gateway_inclusive
