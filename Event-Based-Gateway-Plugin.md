@@ -5,7 +5,7 @@ None
 This plug in adds support for BPMN event based gateways. Dependent on which task/event of all outgoing flows will occur first, this flow will be followed and all other will be canceled.
 
 ## Dependencies to other plugins
-None
+None specific, but any form of event arrival plugin should be used in order to achieve events that are not triggered immediately after the gateway.
 
 ## Collaborations 
 This plugin can be used in combination with the [EventArrivalRate plug in](https://github.com/bptlab/scylla/wiki/EventArrivalRate-Plug-in).
