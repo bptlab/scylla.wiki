@@ -17,6 +17,6 @@ Existing Plugins:
 * Exclusive Gateway
 * [EventBased Gateway](https://github.com/bptlab/scylla/wiki/EventBased-Gateway)
 * Inclusive Gateway
-* StatsLogger
+* [StatsLogger](https://github.com/bptlab/scylla/wiki/StatsLogger-Plug-In)
 * Subprocess
 * XesLogger
