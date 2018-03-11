@@ -8,7 +8,7 @@ This plugin creates the output for the resource utilization. This output contain
 None
 
 ## Collaborations 
-Can be visualized with the [scylla-ui](https://github.com/bptlab/scylla-ui/wiki).
+Output can be visualized with the [scylla-ui](https://github.com/bptlab/scylla-ui/wiki).
 
 ## Detailed description
 To comprehend a simulation, we need an easy presentation of the results.
