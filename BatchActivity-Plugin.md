@@ -13,8 +13,8 @@ Each `batchActivity` has four Attributes:
 
 An example for a `batchActivity` in the simulation file:
 ```xml
-<bsim:batchActivity	>
-			<bsim:maxBatchSize>3</bsim:maxBatchSize>
+<bsim:batchActivity>
+<bsim:maxBatchSize>3</bsim:maxBatchSize>
 			<bsim:activationRule>
 				<bsim:minMaxRule minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M"/>
 			</bsim:activationRule>
