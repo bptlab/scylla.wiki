@@ -14,27 +14,27 @@ Each `batchActivity` has four Attributes:
 An example for a `batchActivity` in the simulation file:
 ```xml
 <bsim:batchActivity>
-<bsim:maxBatchSize>3</bsim:maxBatchSize>
-			<bsim:activationRule>
-				<bsim:minMaxRule minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M"/>
-			</bsim:activationRule>
-			<bsim:groupingCharacteristic>
-				<bsim:processVariable>Order.CustID</bsim:processVariable>
-			</bsim:groupingCharacteristic>
-		</bsim:batchActivity>
+	<bsim:maxBatchSize>3</bsim:maxBatchSize>
+	<bsim:activationRule>
+		<bsim:minMaxRule minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M"/>
+	</bsim:activationRule>
+	<bsim:groupingCharacteristic>
+		<bsim:processVariable>Order.CustID</bsim:processVariable>
+	</bsim:groupingCharacteristic>
+</bsim:batchActivity>
 ```
 and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) , which is also defined in the simulation file
 
 ```xml
 <bsim:dataInput id="DataObjectReference_04zmr4a" name="Order" >
-		<bsim:field name="CustID" type="string">
-			<bsim:arbitraryFiniteProbabilityDistribution>
-				<bsim:entry value="A" frequency="1"></bsim:entry>
-				<bsim:entry value="B" frequency="2"></bsim:entry>
-				<bsim:entry value="C" frequency="4"></bsim:entry>
-			</bsim:arbitraryFiniteProbabilityDistribution>
-		</bsim:field>
-	</bsim:dataInput>
+	<bsim:field name="CustID" type="string">
+		<bsim:arbitraryFiniteProbabilityDistribution>
+			<bsim:entry value="A" frequency="1"></bsim:entry>
+			<bsim:entry value="B" frequency="2"></bsim:entry>
+			<bsim:entry value="C" frequency="4"></bsim:entry>
+		</bsim:arbitraryFiniteProbabilityDistribution>
+	</bsim:field>
+</bsim:dataInput>
 ```
 
 ## Dependencies to other plugins
