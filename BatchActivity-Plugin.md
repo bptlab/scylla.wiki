@@ -23,8 +23,8 @@ If the XES-Logger is active, the batch activities will be logged in there.
 The detailed description of the attributes are as follows:  
 - `maxBatchSize`, an integer, that defines how many processes can be executed together.
 - `activationRule`, which can be either a `thresholdRule` or a `minMaxRule`. That defines when a batch is enabled to be executed.
--- bla
-     - bfr
+ - bla
+ - bfr
 - `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together.
 - `executionType` which describes whether the events and tasks of the batch activity will be executed parallel or sequential. Parallel means that all process instances in a batch cluster will be executed together (all instances of a batch will have the exactly same output in the XES file). Sequential says the following: First, all process instances will do the first event/task. When they are all finished, all of them will do the second one etc. until all process instances in this batch cluster have finished the batch activity.
 
