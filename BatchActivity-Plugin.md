@@ -32,7 +32,7 @@ there exists no other instance with the same data view, or the maximum condition
 - `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together. You can define as many grouping characteristics as you want, but you can also leave this field empty.
 - `executionType` which describes whether the events and tasks of the batch activity will be executed parallel or sequential. Parallel means that all process instances in a batch cluster will be executed together (all instances of a batch will have the exactly same output in the XES file). Sequential says the following: First, all process instances will do the first event/task. When they are all finished, all of them will do the second one etc. until all process instances in this batch cluster have finished the batch activity.
 
-An example for a `batchActivity` in the BPMN file .The two outer namespaces have to be enumerated with your root tag (in this case `bpmn`), the inner ones can be either enumerated with either the root or the `camunda` tag:
+An example for a `batchActivity` in the BPMN file. The two outer namespaces have to be enumerated with your root tag (in this case `bpmn`), the inner ones can be either enumerated with either the root or the `camunda` tag:
 ```xml
 <bpmn:subProcess id="Task_0z95iaa" name="Batch Activity">
 	<bpmn:extensionElements>
