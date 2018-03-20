@@ -67,7 +67,9 @@ and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObj
 ```
 
 In detail to the implementation and pluggable usage:  
-The `processModelParser` of Scylla gets extended by a section which handles the parsing of extension elements of sub processes, to parse the `batchActivity`s from the BPMN file`(not in an extra class, the vanilla class handles it).  
+There is a batch cluster lass added, which holds all the relevant information for one batch cluster. A batch cluster is a collection of process instances which will be executed together (whatever that means is dependent of the execution type). When a process instance reaches the batch activity it will be added to a cluster, by following its grouping characteristic. A cluster will then start the batch activity when its rule is activated. Depending on the rule, during activation and execution other process instances are able to join a cluster.  
+
+The `processModelParser` of Scylla gets extended by a section which handles the parsing of extension elements of sub processes, to parse the `batchActivity`s from the BPMN file(not in an extra class, the vanilla class handles it).  
 Furthermore the `BPMNStartEventPluggable` gets extended by the `BatchBPMNSEPlugin`, the `BPMNIntermediateEventPluggable` by the `BatchBPMNIEPlugin` and the `BPMNEndEventPluggable` by the `BatchBPMNEEPlugin`. These are mainly needed for the logging of the not simulating process instance when having a parallel execution, the finishing of the batchActivity sub process or the scheduling of the other, not primary process instances, when having a sequential execution.  
 Also the task pluggables are extended, in detail the `TaskBeginEventPluggable` by the `BatchTBPlugin`, the `TaskCancelEventPluggable` by the `BatchTCPlugin`, the `TaskEnableEventPluggable` by the `BatchTEPlugin` and the `TaskTerminateEventPluggable` by the `BatchTTPlugin` which d also logging in the parallel case but also handle the prevention of execution of tasks automatically scheduled, because it is a sub process.
 
