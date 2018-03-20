@@ -35,13 +35,12 @@ An example for a `batchActivity` in the BPMN file .The two outer namespaces have
 and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) , which is defined in the simulation file
 
 ```xml
-<bsim:dataInput id="DataObjectReference_04zmr4a" name="Order" >
-	<bsim:field name="CustID" type="string">
-		<bsim:arbitraryFiniteProbabilityDistribution>
-			<bsim:entry value="A" frequency="1"></bsim:entry>
-			<bsim:entry value="B" frequency="2"></bsim:entry>
-			<bsim:entry value="C" frequency="4"></bsim:entry>
-		</bsim:arbitraryFiniteProbabilityDistribution>
+<bsim:dataInput id="DataObjectReference_0vnqhdu" name="RoomRequest" >
+	<bsim:field name="Date" type="long">
+		<bsim:uniformDistribution>
+			<bsim:lower>0.5</bsim:lower>
+			<bsim:upper>21</bsim:upper>
+		</bsim:uniformDistribution>
 	</bsim:field>
 </bsim:dataInput>
 ```
