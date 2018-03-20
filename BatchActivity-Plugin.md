@@ -3,7 +3,7 @@
 `batchActivity` for now.  
 (In future commits the batchActivity definition will be moved into extension objects of the BPMN file)
 -->
-There is now tag in the simulation file.  
+There is no tag in the simulation file.  
 All the information needed will be provided in the BPMN file as extension attributes. You will se details in the next chapter.
 
 ## Short description
