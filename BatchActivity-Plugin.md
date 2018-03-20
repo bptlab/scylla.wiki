@@ -26,7 +26,7 @@ An example for a `batchActivity` in the BPMN file .The two outer namespaces have
            			<camunda:property name="processVariable" value="RoomRequest.Date"/>
           		</camunda:property>
           		<camunda:property name="activationRule">
-            			<camunda:property name="thresholdRule" duedate="RoomRequest.Date"/>
+            			<camunda:property name="minMaxRule" minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M">
           		</camunda:property>
         	</camunda:properties>
       </bpmn:extensionElements>
