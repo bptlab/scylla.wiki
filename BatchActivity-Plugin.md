@@ -1,8 +1,9 @@
 ## XML Tag Name
-[comment]: <> (This is a comment, it will not be included)
+<!--
 `batchActivity` for now.  
 (In future commits the batchActivity definition will be moved into extension objects of the BPMN file)
-
+-->
+There is now tag in the simulation file. All the information needed will be provided in the BPMN file as extension attributes. You will se details in the next chapter.
 ## Short description
 Batch processing enables a business process, which usually acts on a single item, to bundle the execution of
 groups of process instances for particular activities in order to improve its performance.  
