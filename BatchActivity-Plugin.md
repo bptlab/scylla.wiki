@@ -1,4 +1,5 @@
 ## XML Tag Name
+[comment]: <> (This is a comment, it will not be included)
 `batchActivity` for now.  
 (In future commits the batchActivity definition will be moved into extension objects of the BPMN file)
 
