@@ -23,8 +23,12 @@ If the XES-Logger is active, the batch activities will be logged in there.
 The detailed description of the attributes are as follows:  
 - `maxBatchSize`, an integer, that defines how many processes can be executed together.
 - `activationRule`, which can be either a `thresholdRule` or a `minMaxRule`. That defines when a batch is enabled to be executed.
-  - bla
- - bfr
+  - As activation rule, a `ThresholdRule` is chosen which activates a batch cluster either if two instances
+are available, or a maximum waiting time of 30 minutes is reached. The maximum batch size is three; as the maximum batch size is higher than the maximal threshold, further instances can be added to the batch
+cluster although it was already activated as long as the processing is not started by the task performer.
+  - Similar to the `ThresholdRule`, the `MinMaxRule` triggers the check of the condition, if the size of the
+batch cluster bc is increased, or when no new one was added for a specific period, such that a timer event is fired. The condition is a logical expression requiring that either the minimum condition is true while
+there exists no other instance with the same data view, or the maximum condition is true to trigger the action.
 - `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together.
 - `executionType` which describes whether the events and tasks of the batch activity will be executed parallel or sequential. Parallel means that all process instances in a batch cluster will be executed together (all instances of a batch will have the exactly same output in the XES file). Sequential says the following: First, all process instances will do the first event/task. When they are all finished, all of them will do the second one etc. until all process instances in this batch cluster have finished the batch activity.
 
