@@ -9,7 +9,18 @@ All the information needed will be provided in the BPMN file as extension attrib
 ## Short description
 Batch processing enables a business process, which usually acts on a single item, to bundle the execution of
 groups of process instances for particular activities in order to improve its performance.  
-Each `batchActivity` has four Attributes:
+Each `batchActivity` has four Attributes:  
+A `maxBatchSize`, an activationRule`, a `groupingCharacteristic` and an `executionType`.
+
+
+## Dependencies to other plugins
+Deactivate the subProcess plugin, they exclude each other.
+
+## Collaborations 
+If the XES-Logger is active, the batch activities will be logged in there.
+
+## Detailed description 
+The detailed description of the attributes are as follows:  
 - `maxBatchSize`, an integer, that defines how many processes can be executed together.
 - `activationRule`, which can be either a `thresholdRule` or a `minMaxRule`. That defines when a batch is enabled to be executed.
 - `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together.
@@ -44,11 +55,3 @@ and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObj
 	</bsim:field>
 </bsim:dataInput>
 ```
-
-## Dependencies to other plugins
-Deactivate the subProcess plugin, they exclude each other.
-
-## Collaborations 
-If the XES-Logger is active, the batch activities will be logged in there.
-
-## Detailed description 
