@@ -45,8 +45,12 @@ An example for a `batchActivity` in the BPMN file .The two outer namespaces have
           		<camunda:property name="activationRule">
             			<camunda:property name="minMaxRule" minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M"/>
           		</camunda:property>
-        	</camunda:properties>
-      </bpmn:extensionElements>
+		</camunda:properties>
+	</bpmn:extensionElements>
+	<bpmn:task id="Task_1pqdkju" name="Prepare printouts">
+		....
+	</bpmn:task>
+	...
 </bpmn:process>
 ```
 and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) , which is defined in the simulation file
