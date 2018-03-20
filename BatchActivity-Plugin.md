@@ -37,13 +37,13 @@ An example for a `batchActivity` in the BPMN file .The two outer namespaces have
 <bpmn:subProcess id="Task_0z95iaa" name="Batch Activity">
 	<bpmn:extensionElements>
         	<camunda:properties>
-          		<camunda:property name="maxBatchSize" value="100" />
-          		<camunda:property name="executionType" value="parallel" />
+          		<camunda:property name="maxBatchSize" value="100"/>
+          		<camunda:property name="executionType" value="parallel"/>
           		<camunda:property name="groupingCharacteristic">
            			<camunda:property name="processVariable" value="RoomRequest.Date"/>
           		</camunda:property>
           		<camunda:property name="activationRule">
-            			<camunda:property name="minMaxRule" minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M">
+            			<camunda:property name="minMaxRule" minInstances="1" minTimeout="PT0S" maxInstances="2" maxTimeout="PT30M"/>
           		</camunda:property>
         	</camunda:properties>
       </bpmn:extensionElements>
