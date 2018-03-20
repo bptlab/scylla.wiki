@@ -10,7 +10,7 @@ All the information needed will be provided in the BPMN file as extension attrib
 Batch processing enables a business process, which usually acts on a single item, to bundle the execution of
 groups of process instances for particular activities in order to improve its performance.  
 Each `batchActivity` has four Attributes:  
-A `maxBatchSize`, an activationRule`, a `groupingCharacteristic` and an `executionType`.
+A `maxBatchSize`, an `activationRule`, a `groupingCharacteristic` and an `executionType`.
 
 
 ## Dependencies to other plugins
@@ -29,7 +29,7 @@ cluster although it was already activated as long as the processing is not start
   - Similar, the `MinMaxRule` triggers the check of the condition, if the size of the
 batch cluster bc is increased, or when no new one was added for a specific period, such that a timer event is fired. The condition is a logical expression requiring that either the minimum condition is true while
 there exists no other instance with the same data view, or the maximum condition is true to trigger the action.
-- `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together. You can define as many grouping characteristics as you ant, but you can also leave this field empty.
+- `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together. You can define as many grouping characteristics as you want, but you can also leave this field empty.
 - `executionType` which describes whether the events and tasks of the batch activity will be executed parallel or sequential. Parallel means that all process instances in a batch cluster will be executed together (all instances of a batch will have the exactly same output in the XES file). Sequential says the following: First, all process instances will do the first event/task. When they are all finished, all of them will do the second one etc. until all process instances in this batch cluster have finished the batch activity.
 
 An example for a `batchActivity` in the BPMN file .The two outer namespaces have to be enumerated with your root tag (in this case `bpmn`), the inner ones can be either enumerated with either the root or the `camunda` tag:
