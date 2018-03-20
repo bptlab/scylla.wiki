@@ -26,7 +26,7 @@ The detailed description of the attributes are as follows:
   - As activation rule, a `ThresholdRule` is chosen which activates a batch cluster either if two instances
 are available, or a maximum waiting time of 30 minutes is reached. The maximum batch size is three; as the maximum batch size is higher than the maximal threshold, further instances can be added to the batch
 cluster although it was already activated as long as the processing is not started by the task performer.
-  - Similar to the `ThresholdRule`, the `MinMaxRule` triggers the check of the condition, if the size of the
+  - Similar, the `MinMaxRule` triggers the check of the condition, if the size of the
 batch cluster bc is increased, or when no new one was added for a specific period, such that a timer event is fired. The condition is a logical expression requiring that either the minimum condition is true while
 there exists no other instance with the same data view, or the maximum condition is true to trigger the action.
 - `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same, so that *equal* objects will be processed together.
