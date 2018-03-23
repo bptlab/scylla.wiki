@@ -66,7 +66,26 @@ and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObj
 	</bsim:field>
 </bsim:dataInput>
 ```
+For each task in the batch activity you can also add a `setUpDuration`. When there is a batch activity and the chosen execution type is `sequential` the set up time will be added to the execution time of the first process instance of each cluster for the specific task. The definition is absolutely equivalent to the defualt duration definitions. An example would be
 
+```xml
+<bsim:Task id="Task_1pqdkju" name="Prepare printouts;">
+	<bsim:setUpDuration timeUnit="MINUTES">
+        	<bsim:constantDistribution>
+          		<bsim:constantValue>10</bsim:constantValue>
+        	</bsim:constantDistribution>
+	</bsim:setUpDuration>
+	<bsim:duration timeUnit="MINUTES">
+		<bsim:constantDistribution<name />
+			<bsim:constantValue>6</bsim:constantValue>
+		</bsim:constantDistribution>
+	</bsim:duration>
+...
+</bsim:Task>
+```
+Here, at the first execution (in each batch cluster) of the prepare printouts task, the execution type would take 16 Minutes, each execution of the task of the other process instances in the same cluster would just take 6 Minutes.  
+  
+  
 In detail to the implementation and pluggable usage:  
 There is a batch cluster lass added, which holds all the relevant information for one batch cluster. A batch cluster is a collection of process instances which will be executed together (whatever that means is dependent of the execution type). When a process instance reaches the batch activity it will be added to a cluster, by following its grouping characteristic. A cluster will then start the batch activity when its rule is activated. Depending on the rule, during activation and execution other process instances are able to join a cluster.  
 
