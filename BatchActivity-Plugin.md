@@ -4,7 +4,7 @@
 (In future commits the batchActivity definition will be moved into extension objects of the BPMN file)
 -->
 There is no tag in the simulation file.  
-All the information needed will be provided in the BPMN file as extension attributes. You will se details in the next chapter.
+All the information needed will be provided in the BPMN file as extension attributes. Details will be given in the next chapter.
 
 ## Short description
 Batch processing enables a business process, which usually acts on a single item, to bundle the execution of
