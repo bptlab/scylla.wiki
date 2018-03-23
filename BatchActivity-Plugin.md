@@ -76,7 +76,7 @@ For each task in the batch activity you can also add a `setUpDuration`. When the
         	</bsim:constantDistribution>
 	</bsim:setUpDuration>
 	<bsim:duration timeUnit="MINUTES">
-		<bsim:constantDistribution<name />
+		<bsim:constantDistribution>
 			<bsim:constantValue>6</bsim:constantValue>
 		</bsim:constantDistribution>
 	</bsim:duration>
