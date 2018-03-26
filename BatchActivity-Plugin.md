@@ -66,7 +66,7 @@ and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObj
 	</bsim:field>
 </bsim:dataInput>
 ```
-For each task in the batch activity you can also add a `setUpDuration`. When there is a batch activity and the chosen execution type is `sequential` the set up time will be added to the execution time of the first process instance of each cluster for the specific task. The definition is absolutely equivalent to the defualt duration definitions. An example would be
+For each task in the batch activity you can also add a `setUpDuration`. When there is a batch activity and the chosen execution type is any kind of `sequential` the set up time will be added to the execution time of the first process instance of each cluster for the specific task. The definition is absolutely equivalent to the default duration definitions. An example would be
 
 ```xml
 <bsim:Task id="Task_1pqdkju" name="Prepare printouts;">
