@@ -9,7 +9,7 @@ All the information needed will be provided in the BPMN file as extension attrib
 ## Short description
 Batch processing enables a business process, which usually acts on a single item, to bundle the execution of
 groups of process instances for particular activities in order to improve its performance.  
-Each `batchActivity` has four Attributes:  
+Each `batchActivity` has four Attributes defined in the process model:  
 A `maxBatchSize`, an `activationRule`, a `groupingCharacteristic` and an `executionType`.
 
 
