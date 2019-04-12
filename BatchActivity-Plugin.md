@@ -15,6 +15,7 @@ A `maxBatchSize`, an `activationRule`, a `groupingCharacteristic` and an `execut
 
 ## Relations and dependencies to other plugins
 **subProcess plugin**: The batch plugin does not work together with the subprocess plugin. Only one of both can be activa at a time.
+
 **XES-Logger**: If the XES-Logger is active, the batch activities will be logged in there.
 
 ## Detailed description 
