@@ -23,15 +23,15 @@ The detailed description of the attributes are as follows:
 - `maxBatchSize`, an integer that defines the maximum number of processes instances in a batch, independently of the activation rule. A cluster that is maxloaded will start immediately
 - `activationRule`, which can currently be either a `thresholdRule` or a `minMaxRule`, defines when a batch is enabled to be executed. For this usually cluster age and cluster load are taken into account
   - A `ThresholdRule` defines threshold for both cluster age (timeOut) and load. If either one of these is reached or exceeded the cluster is readied for immediate execution. [A variant of the threshold rule, that defines its timeout in relation to a certain due date is in work]
-  -  A `MinMaxRule` wants to group process instances with similar grouping characteristics. We currently use data attributes as grouping characteristics. The rule then defines two sets of timeout and threshold: When at least one other instance with the same grouping characteristic is running, the set with higher threshold and timeout is used, otherwise the lower threshold and timeout are used.
-- `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be samefor cases to be processed together. You can define as many grouping characteristics as you want, but you can also leave this field empty. The grouping characterist is additionally used for the MinMaxRule to determine which thresholds to use.
-- `executionType` which describes whether the events and tasks of the batch activity will be executed `parallel`, `sequential-casebased` or `sequential-taskbased`. 
+  -  A `MinMaxRule` wants to optimize the waiting time for instances with the same grouping characteristic values. We currently use data attributes as grouping characteristics. The rule then defines two sets of timeout and threshold: When at least one other instance with the same grouping characteristic value is running, the set with higher threshold and timeout is used, otherwise the lower threshold and timeout are used.
+- `groupingCharacteristic` which holds several `processVariable`s. They reference to fields of [data objects](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) which define the parameters(s) that have to be same for cases to be processed together. You can define as many grouping characteristics as You want, but You can also leave this field empty. The grouping characterist is additionally used for the MinMaxRule to determine which thresholds to use.
+- `executionType` which describes whether the events and tasks of the batch activity will be executed `parallel` (default), `sequential-casebased` or `sequential-taskbased`. 
    - `parallel` executes all process instances in a batch cluster like one (they will then have the exact same output in the XES file). 
    - `sequential-taskbased` sequentially executes all instances of one task (for the process instances of the cluster), then all instances of the next task and so on
    - `sequential-casebased`, sequentially executes all tasks of one process instance in the cluster, then all tasks of the next process instance and so on
-If this field is left empty, `parallel` will be chosen as the default parameter. 
 
-An example for a `batchActivity` in the BPMN file. The two outer namespaces have to be enumerated with your root tag (in this case `bpmn`), the inner ones can be either enumerated with the root or the `camunda` tag:
+## Example
+The following snippet comes from a process model with a batch activity. The two outer namespaces have to be enumerated with Your root tag (in this case `bpmn`), the inner ones can be either enumerated with the root or the `camunda` tag.
 ```xml
 <bpmn:subProcess id="Task_0z95iaa" name="Batch Activity">
 	<bpmn:extensionElements>
@@ -52,7 +52,7 @@ An example for a `batchActivity` in the BPMN file. The two outer namespaces have
 	...
 </bpmn:process>
 ```
-and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) , which is defined in the simulation file
+And the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObject--Plug-in) , which is defined in the simulation file:
 
 ```xml
 <bsim:dataInput id="DataObjectReference_0vnqhdu" name="RoomRequest" >
@@ -64,9 +64,9 @@ and the corresponding [dataObject](https://github.com/bptlab/scylla/wiki/DataObj
 	</bsim:field>
 </bsim:dataInput>
 ```
-
+This cluster will group up to two cases together if they have the same room request date and start within 30 minutes. Every group will be processed as one case even if it consists of two actual cases.
   
-In detail to the implementation and pluggable usage:  
+## Details on implementation and pluggable usage:  
 There is a batch cluster lass added, which holds all the relevant information for one batch cluster. A batch cluster is a collection of process instances which will be executed together (whatever that means is dependent of the execution type). When a process instance reaches the batch activity it will be added to a cluster, by following its grouping characteristic. A cluster will then start the batch activity when its rule is activated. Depending on the rule, during activation and execution other process instances are able to join a cluster.  
 
 The `processModelParser` of Scylla gets extended by a section which handles the parsing of extension elements of sub processes, to parse the `batchActivity`s from the BPMN file(not in an extra class, the vanilla class handles it).  
