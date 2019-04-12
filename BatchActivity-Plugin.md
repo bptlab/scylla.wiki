@@ -73,4 +73,4 @@ The configuration of a BatchCluster is parsed from a process model by a `BatchPr
 
 Plugins for start, intermediate, and end events and task enable, begin, cancel, and terminate events are given to define the behavior of these elements inside the execution of a batch cluster.
 
-
+Execution details on clusters are logged by `BatchLogger` and `BatchCSVLogger`, the former in a semi-formal text file, the latter with a table in csv format, containing data on task enablements, starts, terminations, resources and batch affiliation.
