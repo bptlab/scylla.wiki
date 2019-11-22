@@ -10,3 +10,5 @@
    * [[Data Objects|DataObject--Plugin]]
    * [[Event-Based Gateways|Event-Based-Gateway-Plugin]]
    * [[Event Arrival Rates|EventArrivalRate-Plugin]]
+   * [[StatsLogger|StatsLogger-Plugin]]
+
