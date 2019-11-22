@@ -1,9 +1,12 @@
 * **[[Home|Home]]**
-* Simulation Inputs
+* **Simulation Inputs**
    * [[Global Configuration|]]
    * [[Process Model|]]
    * [[Simulation Configuration|]]
 
-* Plugins
+* **Plugins**
    * [[Batch Activities|BatchActivity-Plugin]]
    * [[Boundary Events|BoundaryEvent--Plugin]]
+   * [[Data Objects|DataObject--Plugin]]
+   * [[Event-Based Gateways|Event-Based-Gateway-Plugin]]
+   * [[Event Arrival Rates|EventArrivalRate-Plugin]]
