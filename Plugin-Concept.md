@@ -14,7 +14,7 @@ Existing Plugins:
 * [DataObject](https://github.com/bptlab/scylla/wiki/DataObject-Plugin)
 * [EventArrivalRate](https://github.com/bptlab/scylla/wiki/EventArrivalRate-Plugin)
 * Event Order_basic
-* Exclusive Gateway
+* [[Exclusive Gateway|Exclusive-Gateway-Plugin]]
 * [EventBased Gateway](https://github.com/bptlab/scylla/wiki/Event-Based-Gateway-Plugin)
 * Inclusive Gateway
 * [StatsLogger](https://github.com/bptlab/scylla/wiki/StatsLogger-Plugin)
