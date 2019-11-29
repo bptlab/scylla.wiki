@@ -1,4 +1,4 @@
-The _Global Configuration_ file contains all global information for one simulation run. Thus, exactly one GC is used for one simulation run. The information inside the GC can include resource assignment strategies, a global simulation seed, simulation time zone, timetables for resources and resources definitions themselves.
+The _Global Configuration_ file contains all global information for one simulation run. Thus, exactly one GC is used for one simulation run. The information inside the GC can include resource assignment strategies, a global simulation seed, simulation time zone, timetables for resources and resource definitions themselves.
 
 ## General structure of file
 The GC is encoded in xml format. Its root element is a `<globalConfiguration>` tag. The configuration elements are child elements of this root. The root contains an `id` attribute to uniquely identify the GC.
@@ -29,3 +29,9 @@ Inside the GC file, all timetables are defined as `<timetable>` tags inside one 
 
 Each timetableItem tag defines the attributes `from`, `to`, `beginTime` and `endTime`. All four are strings. From and to are the weekdays for this item coded by ther java `DayOfWeek` enum names. beginTime and endTime are the beginning and end time on all those days defined in ISO-8601 hh:mm:ss format or similar (should be parseable by java `LocalTime.parse`).
 
+## Resources
+Resource data defines which resources exists, how often they exist, what they cost and optionally which timetables they use and which named instances exist (which can differ from their resource type a bit).
+
+Inside the gc root, there is a `<resourceData>` tag. This tag contains a number of `<dynamicResource>` tags which each define one resource type. Each dynamicResource has an unique attribute `id` to identify it, as well as attributes `defaultQuantity`, `defaultCost` and `defaultTimeUnit`. All are of type string, but defaultQuantity should be parseable as integer, defaultCost as float/double and defaultTimeUnit as java `TimeUnit`. A `name` attribute can be specified, if the display name should differ from the id. A `defaultTimetableId` attribute should be specified if the resource should follow a timetable. This attribute must match the id of one of the defined timetable ids (see timetables above).
+
+The dynamicResource tags can contain a number of `<instance/>` tags. These represent named instances that might deviate from their resource type. These instances must contain a `name` attribute. Additionally they can define their own `cost` and `timetableId` attributes to override those set for their resource type. If these attributes are not set, the respective defaultCost and defaultTimetableId are used.
