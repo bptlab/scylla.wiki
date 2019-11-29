@@ -1,4 +1,4 @@
-Each simulation contains one or more _process models_. Process models must follow the omg bpmn xml standard (xmlns=http://www.omg.org/spec/BPMN/20100524/MODEL). Each process model might contain multiple processes, but it must not contain more than one process that is triggered externally. All other processes must be triggered through collaboration with the main process.
+Each simulation contains one or more _process models_. Multiple process models mean that there are multiple processes running at the same time, using the same resource pool. Process models must follow the omg bpmn xml standard (xmlns=http://www.omg.org/spec/BPMN/20100524/MODEL). Each process model might contain multiple processes, but it must not contain more than one process that is triggered externally. All other processes must be triggered through collaboration with the main process.
 
 Not all bpmn elements are supported for parsing by standard Scylla. Without plugins, supported Elements include:
 * Sequence Flows
