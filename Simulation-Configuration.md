@@ -25,26 +25,28 @@ All other elements that a simulation configuration root contains belong to diffe
 ## Distributions
 As the simulation is based on randomness, distributions are used to model it. Therefore, many elements inside a simulation configuration might contain distributions. A distribution contains of one root element containing multiple parameter elements. 
 The element types and their attributes are:
-* binomialDistribution
-	* probability
-	* amount
-* constantDistribution
-	* constantValue
-* erlangDistribution
-	* order
-	* mean
-* exponentialDistribution
-	* mean
-* triangularDistribution
-	* lower
-	* peak
-	* upper
-* normalDistribution
-	* mean
-	* standardDeviation
-* poissonDistribution
-	* mean
-* uniformDistribution
-	* lower
-	* upper
-* arbitraryFiniteProbabilityDistribution
+* `binomialDistribution` : models a binomial distribution
+	* `probability` : double between 0 and 1
+	* `amount` : integer
+* `constantDistribution` : constantly returns one value
+	* `constantValue` : double
+* `erlangDistribution` : models an erlang distribution
+	* `order` : integer >= 1
+	* `mean` : positive double
+* `exponentialDistribution` : Models an exponential distribution
+	* `mean` : positive double
+* `triangularDistribution` : models a triangular distribution
+	* `lower` : double <= peak and < upper
+	* `peak` : double >= lower and <= upper
+	* `upper` : double > lower and >= peak
+* `normalDistribution` : models a normal distribution
+	* `mean` : double
+	* `standardDeviation` : double > 0
+* `poissonDistribution` : models a poisson distribution
+	* `mean` : double
+* `uniformDistribution` models an uniform distributions
+	* `lower` : double <= upper
+	* `upper` : double >= lower
+* `arbitraryFiniteProbabilityDistribution` : models a distribution onto a finite set of elements
+        * `entry` : element with attributes `value`:double and `frequency`:double in [0;1]
+
