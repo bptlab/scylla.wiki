@@ -8,7 +8,7 @@
 **[[Plugins|Plugin-Concept]]**
 * [[Batch Activities|BatchActivity-Plugin]]
 * [[Boundary Events|BoundaryEvent--Plugin]]
-* [[Data Objects|DataObject--Plugin]]
+* [[Data Objects|DataObject-Plugin]]
 * [[Event-Based Gateways|Event-Based-Gateway-Plugin]]
 * [[Event Arrival Rates|EventArrivalRate-Plugin]]
 * [[StatsLogger|StatsLogger-Plugin]]
