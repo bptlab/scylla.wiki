@@ -23,6 +23,14 @@ All other elements that a simulation configuration root contains belong to diffe
  example are `exclusiveGateway` from the [[Exclusive Gateway|Exclusive-Gateway-Plugin]].
 
 ## Distributions
-As the simulation is based on randomness, distributions are used to model it. Therefore, many elements inside a simulation configuration might contain distributions. A distribution contains of one root element containing multiple parameter elements. The element types with their children are:
-
-
+As the simulation is based on randomness, distributions are used to model it. Therefore, many elements inside a simulation configuration might contain distributions. A distribution contains of one root element containing multiple parameter elements. 
+The element types are:
+* binomialDistribution
+* constantDistribution
+* erlangDistribution
+* exponentialDistribution
+* triangularDistribution
+* normalDistribution
+* poissonDistribution
+* uniformDistribution
+* arbitraryFiniteProbabilityDistribution
