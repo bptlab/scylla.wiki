@@ -24,13 +24,27 @@ All other elements that a simulation configuration root contains belong to diffe
 
 ## Distributions
 As the simulation is based on randomness, distributions are used to model it. Therefore, many elements inside a simulation configuration might contain distributions. A distribution contains of one root element containing multiple parameter elements. 
-The element types are:
+The element types and their attributes are:
 * binomialDistribution
+	* probability
+	* amount
 * constantDistribution
+	* constantValue
 * erlangDistribution
+	* order
+	* mean
 * exponentialDistribution
+	* mean
 * triangularDistribution
+	* lower
+	* peak
+	* upper
 * normalDistribution
+	* mean
+	* standardDeviation
 * poissonDistribution
+	* mean
 * uniformDistribution
+	* lower
+	* upper
 * arbitraryFiniteProbabilityDistribution
