@@ -13,3 +13,7 @@ Without plugins, Scylla supports two strategies:
 Per default, if no strategy is defined, the simulation time strategy is used.
 
 Addition strategies can be defined by creating a [[plugin|Plugin-Concept]] for the entry point `EventOrderType`. Note that the plugin `getName()` method determines which name to put into the resource assignment order tag of the GC file.
+
+## Simulation Seed
+The simulation seed of the gc is used as general seed for the desmoJ experiment. If not overriden, it is also used as seed for the [[Simulation Configurations|Simulation-Configuration]] i.e. that all random elements in the respective model of the sc are determined by this seed. This includes for example event arrival rates and task durations. In the GC file, the seed is defined as body of a `<randomSeed>` tag.
+
